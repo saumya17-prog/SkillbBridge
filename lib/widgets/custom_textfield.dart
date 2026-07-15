@@ -136,7 +136,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
           filled: true,
 
-          fillColor: AppColors.textField,
+          fillColor: AppColors.white,
 
           contentPadding: EdgeInsets.symmetric(
 

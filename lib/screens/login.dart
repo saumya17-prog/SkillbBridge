@@ -48,22 +48,27 @@ class _LoginScreenState extends State<LoginScreen> {
       //================ HEADER =================//
 
       Container(
-        width: double.infinity,
-        height: r.hp(22),
-        decoration: const BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(35),
-            bottomRight: Radius.circular(35),
-          ),
-        ),
-        child: Center(
-          child: Image.asset(
-            "assets/images/skillbridge_logo.png",
-            height: r.hp(20),
-          ),
-        ),
+  margin: EdgeInsets.only(top: r.hp(2)),
+  width: r.wp(55),
+  height: r.hp(18),
+  decoration: BoxDecoration(
+    color: AppColors.primary,
+    borderRadius: BorderRadius.circular(28),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(.08),
+        blurRadius: 20,
+        offset: const Offset(0, 8),
       ),
+    ],
+  ),
+  child: Center(
+    child: Image.asset(
+      "assets/images/skillbridge_logo.png",
+      height: r.hp(12),
+    ),
+  ),
+),
 
       //================ BODY =================//
 
@@ -75,14 +80,26 @@ class _LoginScreenState extends State<LoginScreen> {
 
               SizedBox(height: r.hp(2.5)),
 
-              Text(
-                "WELCOME BACK!!",
-                style: TextStyle(
-                  fontSize: r.wp(7.5),
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.text,
-                ),
-              ),
+             Column(
+  children: [
+    Text(
+      "Welcome Back!",
+      style: TextStyle(
+        fontSize: r.wp(8),
+        fontWeight: FontWeight.bold,
+        color: AppColors.text,
+      ),
+    ),
+    SizedBox(height: r.hp(0.8)),
+    Text(
+      "Continue learning your micro-skills",
+      style: TextStyle(
+        fontSize: r.wp(3.8),
+        color: AppColors.subtitle,
+      ),
+    ),
+  ],
+),
 
               SizedBox(height: r.hp(3)),
 
@@ -118,15 +135,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
               SizedBox(height: r.hp(1)),
 
-              CustomButton(
-                text: "LOGIN",
-                onPressed: () {Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const BottomNavScreen(),
-    ),
-  );},
-              ),
+            CustomButton(
+  text: "Login",
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const BottomNavScreen(),
+      ),
+    );
+  },
+),
 
               SizedBox(height: r.hp(2.5)),
 
@@ -176,15 +195,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: AppColors.text,
                     ),
                   ),
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(
-                      color: AppColors.primary,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(r.wp(4)),
-                    ),
-                  ),
+                 style: OutlinedButton.styleFrom(
+  backgroundColor: Colors.white,
+  side: BorderSide(
+    color: AppColors.border,
+  ),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
+  ),
+),
                 ),
               ),
 
@@ -207,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ),
   );},
                     child: Text(
-                      "Create one",
+                      "Sign Up",
                       style: TextStyle(
                         fontSize: r.wp(4),
                         fontWeight: FontWeight.bold,

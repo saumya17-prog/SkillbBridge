@@ -1,3 +1,4 @@
+import '../utils/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -28,39 +29,39 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xffE9ECEF),
-      body: Center(
-        child: Container(
-          width: 250,
-          height: 250,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: const Color(0xff396B8A),
-              width: 4,
-            ),
+Widget build(BuildContext context) {
+  return Scaffold(
+    backgroundColor: AppColors.background,
+    body: Center(
+      child: Container(
+        width: 250,
+        height: 250,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: AppColors.primary,
+            width: 4,
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Container(
-              decoration: const BoxDecoration(
-                color: Color(0xff396B8A),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Image.asset(
-                  "assets/images/skillbridge_logo.png",
-                  width: 160,
-                  height: 160,
-                  fit: BoxFit.contain,
-                ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Image.asset(
+                "assets/images/skillbridge_logo.png",
+                width: 160,
+                height: 160,
+                fit: BoxFit.contain,
               ),
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

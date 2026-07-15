@@ -17,44 +17,50 @@ class CategoryCard extends StatelessWidget {
     final r = Responsive(context);
 
     return Container(
-      width: r.wp(28),
+      width: r.wp(26),
       margin: EdgeInsets.only(right: r.wp(4)),
+      padding: EdgeInsets.symmetric(
+        horizontal: r.wp(2),
+        vertical: r.hp(1.5),
+      ),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(r.wp(5)),
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black12,
-            blurRadius: 6,
-            offset: const Offset(0, 2),
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-
           CircleAvatar(
-            radius: r.wp(7),
-            backgroundColor: AppColors.primary.withOpacity(.1),
+            radius: r.wp(6),
+            backgroundColor: AppColors.secondary.withOpacity(.35),
             child: Icon(
               icon,
               color: AppColors.primary,
-              size: r.wp(7),
+              size: r.wp(5),
             ),
           ),
 
-          SizedBox(height: r.hp(1)),
+          SizedBox(height: r.hp(0.8)),
 
           Text(
             title,
             textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: r.wp(3.6),
+              fontWeight: FontWeight.w600,
+              fontSize: r.wp(3.3),
+              color: AppColors.text,
             ),
           ),
-
         ],
       ),
     );

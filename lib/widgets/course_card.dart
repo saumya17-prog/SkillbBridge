@@ -8,39 +8,56 @@ class CourseCard extends StatelessWidget {
   final String students;
   final String level;
 
+  // NEW
+  final VoidCallback? onTap;
+
   const CourseCard({
     super.key,
     required this.title,
     required this.rating,
     required this.students,
     required this.level,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final r = Responsive(context);
 
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(r.wp(4)),
-      ),
-      child: Padding(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.only(bottom: r.hp(2)),
         padding: EdgeInsets.all(r.wp(4)),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: AppColors.border,
+            width: 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
         child: Row(
           children: [
-
+            // Course Icon
             Container(
-              height: r.wp(18),
-              width: r.wp(18),
+              width: r.wp(16),
+              height: r.wp(16),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(.15),
-                borderRadius: BorderRadius.circular(r.wp(4)),
+                color: AppColors.accent.withOpacity(.35),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
-                Icons.school,
+                Icons.laptop_mac_rounded,
                 color: AppColors.primary,
-                size: r.wp(9),
+                size: r.wp(7),
               ),
             ),
 
@@ -50,65 +67,77 @@ class CourseCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   Text(
                     title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.text,
                       fontSize: r.wp(4.3),
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
 
-                  SizedBox(height: r.hp(.8)),
+                  SizedBox(height: r.hp(.7)),
 
                   Row(
                     children: [
-
                       const Icon(
-                        Icons.star,
+                        Icons.star_rounded,
                         color: Colors.amber,
                         size: 18,
                       ),
 
-                      SizedBox(width: r.wp(1)),
+                      const SizedBox(width: 4),
 
-                      Text(rating),
+                      Text(
+                        rating,
+                        style: TextStyle(
+                          color: AppColors.subtitle,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
 
-                      SizedBox(width: r.wp(4)),
+                      const SizedBox(width: 12),
 
-                      const Icon(
-                        Icons.people,
-                        color: Colors.grey,
+                      Icon(
+                        Icons.people_alt_outlined,
+                        color: AppColors.subtitle,
                         size: 18,
                       ),
 
-                      SizedBox(width: r.wp(1)),
+                      const SizedBox(width: 4),
 
-                      Text(students),
-
+                      Text(
+                        students,
+                        style: TextStyle(
+                          color: AppColors.subtitle,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ],
                   ),
 
-                  SizedBox(height: r.hp(.8)),
+                  SizedBox(height: r.hp(1)),
 
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: r.wp(3),
-                      vertical: r.hp(.5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(.1),
+                      color: AppColors.accent.withOpacity(.45),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       level,
-                      style: const TextStyle(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
+                      style: TextStyle(
+                        color: AppColors.primaryDark,
+                        fontWeight: FontWeight.w600,
+                        fontSize: r.wp(3.2),
                       ),
                     ),
                   ),
-
                 ],
               ),
             ),
